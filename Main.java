@@ -30,9 +30,13 @@ Test Data: Input a string: The quick brown fox Expected Output: Reverse string: 
         Scanner scanner =new Scanner(System.in);
         System.out.print("please enter the String you want to reverse: ");
         String sentnce =  scanner.nextLine();
-         StringBuilder s1 = new StringBuilder(sentnce);
+        System.out.print("Reverse string: ");
+         for(int i =sentnce.length()-1;i>=0;i--){
+             System.out.print(sentnce.charAt(i));
+         }
+        System.out.println(" ");
 
-        System.out.println("Reverse string: "+s1.reverse());
+
 
 //==================================================================================
 /*
@@ -135,17 +139,18 @@ Day2
 8. Write a program thats check if the word is a palindrome or not.
 hint: A string is said to be a palindrome if it is the same if we start reading it from left to right or right to left.
  */
-        System.out.print("please enter the word you want ti check : ");
+        System.out.print("please enter the word you want to check : ");
         scanner.nextLine();
         String word = scanner.nextLine();
-        StringBuilder stringBuilder = new StringBuilder(word);
-        String revWord = stringBuilder.reverse().toString();
+        String revWord = "";
+       for(int i = word.length()-1;i>=0;i--){
+           revWord += word.charAt(i);
+       }
         if(word.equals(revWord)){
             System.out.println("the word is palindrome ");
         }else {
             System.out.println("the word in not palindrome");
         }
-
 
     }
 }
